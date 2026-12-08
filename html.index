@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>web.studiouz — Super Start Narxlar</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-hover: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --price: #34d399;
+      --insta: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 32px; }
+    header h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    header p { color: var(--muted); font-size: 1rem; }
+    .promo-tag {
+      display: inline-block; margin-top: 10px; background: rgba(52, 211, 153, 0.15);
+      color: var(--price); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .filters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 28px;
+    }
+    .filter-btn {
+      background: var(--card); color: var(--text); border: 1px solid #1e293b;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer; font-weight: 600;
+      transition: 0.25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #090d16; border-color: transparent;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: var(--card); border: 1px solid #1e293b; border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--card-hover); }
+    .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 6px; background: rgba(56, 189, 248, 0.15);
+      color: var(--accent); margin-bottom: 12px; width: fit-content;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #1e293b; padding-top: 14px; gap: 10px;
+    }
+    .price { color: var(--price); font-weight: 700; font-size: 1rem; }
+    
+    .contact-btn {
+      background: var(--insta); color: #ffffff; text-decoration: none;
+      padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+      white-space: nowrap;
+    }
+    .contact-btn:hover { opacity: 0.9; transform: scale(1.03); }
+
+    footer {
+      text-align: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>web.studiouz</h1>
+    <p>Zamonaviy veb-saytlar, Sun’iy intellekt (AI) va IT xizmatlar menyusi</p>
+    <span class="promo-tag">🔥 Birinchi mijozlar uchun eng hamyonbop start narxlar!</span>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterMenu('all', this)">Barchasi</button>
+    <button class="filter-btn" onclick="filterMenu('web', this)">Web-sayt turlari</button>
+    <button class="filter-btn" onclick="filterMenu('ai', this)">AI Rasm va Video</button>
+    <button class="filter-btn" onclick="filterMenu('it', this)">IT va Botlar</button>
+  </div>
+
+  <div class="grid" id="menuGrid">
+    <!-- WEB SAYT TURLARI -->
+    <div class="card" data-cat="web">
+      <div>
+        <span class="badge">Web-sayt</span>
+        <h3>Love Story & To‘y taklifnomasi</h3>
+        <p>Juftliklar uchun maxsus animatsiyali sahifa: foto-galereya, sevgi tarixi, lokatsiya xaritasi va mehmonlar tasdiqlash formasi.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">100 000 – 200 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="web">
+      <div>
+        <span class="badge">Web-sayt</span>
+        <h3>Landing Page (Bir sahifali)</h3>
+        <p>Bitta mahsulot, kurs yoki xizmatni tez sotishga mo‘ljallangan ixcham reklama sayti va ariza qabul qilish tizimi.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">200 000 – 400 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="web">
+      <div>
+        <span class="badge">Web-sayt</span>
+        <h3>Korporativ & Vizitka sayt</h3>
+        <p>Kompaniya yoki shaxsiy brend haqida ma’lumot, xizmatlar ro‘yxati, portfolio va mijozlar bilan bog‘lanish bo‘limlari.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">350 000 – 650 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="web">
+      <div>
+        <span class="badge">Web-sayt</span>
+        <h3>Online Shop (Internet-do‘kon)</h3>
+        <p>Mahsulotlar katalogi, savatcha, filtrlar va tezkor buyurtma qabul qilishga ega savdo sayti.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">600 000 – 1 200 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <!-- AI RASM VA VIDEO -->
+    <div class="card" data-cat="ai">
+      <div>
+        <span class="badge">Sun’iy Intellekt</span>
+        <h3>AI Video Reklama & Reels</h3>
+        <p>Instagram Reels va TikTok uchun sun’iy intellekt yordamida yaratilgan dinamik videolar, gapiruvchi avatarlar va ovozlashtirish.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">40 000 – 90 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ai">
+      <div>
+        <span class="badge">Sun’iy Intellekt</span>
+        <h3>AI Rasm & Brend Dizayn</h3>
+        <p>Mahsulotlar uchun professional fotosessiya o‘rnini bosuvchi AI rasmlar, logotip g‘oyalari va ijtimoiy tarmoq postlari (5–10 ta).</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">25 000 – 70 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ai">
+      <div>
+        <span class="badge">Sun’iy Intellekt</span>
+        <h3>AI Prezintatsiya (Taqdimot)</h3>
+        <p>Startaplar, biznes loyihalar va talabalar uchun matn, infografika va dizayni AI bilan boyitilgan zamonaviy slaydlar.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">30 000 – 80 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <!-- IT VA BOTLAR -->
+    <div class="card" data-cat="it">
+      <div>
+        <span class="badge">IT Yechim</span>
+        <h3>Telegram Bot & WebApp</h3>
+        <p>Buyurtma qabul qilish, katalog ko‘rsatish, navbatga yozilish yoki AI-maslahatchi funksiyalariga ega qulay botlar.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">150 000 – 400 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="it">
+      <div>
+        <span class="badge">IT Yechim</span>
+        <h3>Sayt dizayni (UI/UX Figma)</h3>
+        <p>Dasturlashdan oldin sayt yoki ilovaning sahifalari uchun zamonaviy va qulay interfeys maketini chizib berish.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price">120 000 – 300 000 so‘m</span>
+        <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn">Bog‘lanish</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="color: var(--muted); margin-bottom: 12px;">Buyurtma va savollar uchun Instagram sahifamizga yozing:</p>
+    <a href="https://www.instagram.com/web.studiouz" target="_blank" rel="noopener noreferrer" class="contact-btn" style="padding: 12px 24px; font-size: 1rem;">
+      📸 @web.studiouz — Instagramga o‘tish
+    </a>
+  </footer>
+</div>
+
+<script>
+  function filterMenu(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(card => {
+      if (category === 'all' || card.dataset.cat === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
